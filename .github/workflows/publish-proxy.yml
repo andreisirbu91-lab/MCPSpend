@@ -28,8 +28,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.0
 
       # Note: do NOT set registry-url here. setup-node@v4 would otherwise create
       # an .npmrc with `_authToken=${NODE_AUTH_TOKEN}` that prevents Trusted

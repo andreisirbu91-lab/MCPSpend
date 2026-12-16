@@ -1,5 +1,5 @@
 FROM node:20-alpine AS base
-RUN npm install -g pnpm@9.15.0
+RUN npm install -g pnpm@10.34.10
 
 FROM base AS deps
 WORKDIR /app
