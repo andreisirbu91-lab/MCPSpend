@@ -35,13 +35,14 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
-      # npm 11.5+ adds full Trusted Publisher (no-token) support. Node 22 ships
-      # with npm 10.x, so upgrade explicitly.
-      - name: Upgrade npm to >=11.5
+      # Trusted Publisher (no-token) needs npm 11.5+. Pinned, not @latest: this
+      # job holds id-token: write, so whatever npm we install can publish as us,
+      # and @latest is now npm 12, which changes install-script defaults.
+      - name: Upgrade npm to a pinned 11.x
         run: |
-          npm install -g npm@latest
+          npm install -g npm@11.21.3
           npm --version
 
       - name: Install

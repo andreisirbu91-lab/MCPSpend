@@ -188,8 +188,10 @@ jobs:
             echo "::warning::SMITHERY_API_KEY not set — skipping Smithery republish"
             exit 0
           fi
+          # Pinned: this step holds SMITHERY_API_KEY, so a hijacked @latest would
+          # receive it. Bump on purpose.
           # Use the CLI to refresh the listing. --yes skips confirmations.
-          npx -y @smithery/cli@latest publish --api-key "$SMITHERY_API_KEY" --yes 2>&1 || {
+          npx -y @smithery/cli@4.11.1 publish --api-key "$SMITHERY_API_KEY" --yes 2>&1 || {
             echo "::warning::Smithery republish failed — catalog will re-scan within ~24h anyway"
             exit 0
           }
