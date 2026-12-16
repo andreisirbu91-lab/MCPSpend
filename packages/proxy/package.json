@@ -1,6 +1,6 @@
 {
   "name": "@mcpspend/proxy",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Transparent proxy CLI for MCP servers — tracks tool calls, latency, and cost via MCPSpend.",
   "license": "MIT",
   "homepage": "https://mcpspend.com",
@@ -31,7 +31,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "cross-spawn": "^7.0.6"
+    "cross-spawn": "^7.1.2"
   },
   "scripts": {
     "build": "tsc",
@@ -43,7 +43,7 @@
   "devDependencies": {
     "@types/cross-spawn": "^6.0.6",
     "@types/node": "^22.10.10",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.3"
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   }
 }

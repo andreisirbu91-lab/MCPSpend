@@ -1,6 +1,6 @@
 {
   "name": "@mcpspend/mcp-server",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "mcpName": "io.github.andreisirbu91-lab/mcpspend",
   "description": "Query your MCPSpend usage from any MCP client. Exposes get_today_cost, list_top_tools, recent_sessions, and budget tools.",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.4"
+    "@modelcontextprotocol/sdk": "^1.32.2"
   },
   "scripts": {
     "build": "tsc",
@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.10",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.3"
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   }
 }

@@ -1,31 +1,11 @@
 import { Router } from 'express'
-import { z } from 'zod'
 import { AuthRequest } from '../middleware/auth'
 import { enqueueToolCalls, ToolCallPayload } from '../lib/queue'
 import { prisma } from '../lib/prisma'
 import { calculateCost } from '../lib/tokenCost'
+import { batchSchema } from '../lib/ingestSchema'
 
 const router = Router()
-
-const singleCallSchema = z.object({
-  projectId: z.string().optional(), // optional — if API key is project-scoped, projectId is inferred
-  sessionId: z.string().optional(),
-  serverName: z.string().max(100),
-  toolName: z.string().max(100),
-  model: z.string().max(100).default('claude-sonnet-4-6'),
-  inputTokens: z.number().int().nonnegative(),
-  outputTokens: z.number().int().nonnegative(),
-  latencyMs: z.number().int().nonnegative().optional(),
-  success: z.boolean().default(true),
-  errorCode: z.string().optional(),
-  calledAt: z.string().datetime().optional(),
-  // Free-form end-customer identifier (e.g. "customer-acme", "team-platform").
-  // Optional. Lets resellers / agencies / SaaS-on-MCP attribute calls to their
-  // own end-customer. Truncated to 80 chars defensively.
-  customerLabel: z.string().max(80).optional(),
-})
-
-const batchSchema = z.array(singleCallSchema).max(500)
 
 // POST /api/ingest — single or batch (array)
 // Requires API-key auth: req.organizationId is set by the auth middleware.
