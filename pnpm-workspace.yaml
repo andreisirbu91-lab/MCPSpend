@@ -1,3 +1,32 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# pnpm 10 runs no dependency install scripts unless the package is listed
+# here. Each entry is code that executes on every `pnpm install` (laptop, CI,
+# Docker build), so the list stays as short as the build actually needs:
+#   - prisma / @prisma/*: download the query + schema engines the API uses
+#   - esbuild, sharp: check their native binary (extension bundle, next/image)
+#   - msgpackr-extract: native msgpack for BullMQ (falls back to JS without it)
+#   - @vscode/vsce-sign: signing binary used when publishing the extension
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - "@vscode/vsce-sign"
+  - esbuild
+  - msgpackr-extract
+  - prisma
+  - sharp
+
+# Install scripts we deliberately skip (listed so pnpm stops warning):
+#   - keytar: vsce's local credential store; CI publishes with a token
+#   - unrs-resolver: only re-checks a native binding pnpm already installs
+ignoredBuiltDependencies:
+  - keytar
+  - unrs-resolver
+
+# Supply-chain pause: never resolve a version published less than 3 days ago.
+# Hijacked npm releases have historically been pulled within hours, so a short
+# wait sidesteps most of them. Urgent security releases that cannot wait go in
+# minimumReleaseAgeExclude, with the reason next to them.
+minimumReleaseAge: 4320
