@@ -17,10 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+      # No registry-url: setup-node would write an .npmrc expecting
+      # NODE_AUTH_TOKEN, and that blocks the OIDC Trusted Publisher exchange.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted Publisher needs npm 11.5+. Pinned for the same reason as in
+      # publish-proxy.yml: this job holds id-token: write.
+      - name: Upgrade npm to a pinned 11.x
+        run: |
+          npm install -g npm@11.21.3
+          npm --version
+
       - name: Install
         run: pnpm install --frozen-lockfile
 
@@ -53,11 +62,12 @@ jobs:
           chmod +x dist/index.js
           head -1 dist/index.js
 
-      - name: Publish to npm (NPM_TOKEN)
+      # OIDC Trusted Publisher, configured on npmjs.com for this workflow file.
+      # Replaces the NPM_TOKEN secret, which npm stopped accepting (E404 on
+      # publish, 2026-12-16): no long-lived token left to expire or leak.
+      - name: Publish to npm (OIDC Trusted Publisher)
         if: steps.check.outputs.skip != 'true'
         working-directory: packages/mcp-server
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public
 
       # ────────────────────────────────────────────────────────────
