@@ -30,3 +30,24 @@ ignoredBuiltDependencies:
 # wait sidesteps most of them. Urgent security releases that cannot wait go in
 # minimumReleaseAgeExclude, with the reason next to them.
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  # Next.js 15.5.31 (2026-12-15) fixes 5 high advisories, including platform
+  # credential disclosure via Server Action redirects and image-optimizer
+  # DoS. Published from Vercel's CI with SLSA provenance. Drop these entries
+  # once the pinned version is older than 3 days.
+  - next
+  - "@next/*"
+  - eslint-config-next
+
+# Overrides stay scoped to the vulnerable version or parent and inside the
+# major its parent asked for. The old blanket ones (js-yaml, undici, hono, ...)
+# forced js-yaml 4 into gray-matter in 2026-07 and broke every production build.
+overrides:
+  # next pins postcss 8.4.31; 8.5.x is the same major, and next built on it
+  # under the blanket override from 2026-07 to 2026-12.
+  "next>postcss": ^8.5.23
+  # bullmq pins semver 7.8.5 exactly; 7.8.6 is the patch-level fix.
+  "semver@7.8.5": 7.8.6
+# Left open on purpose (fix only in a new major, input never untrusted):
+#   effect, deepmerge-ts  via prisma CLI config  -> go away with Prisma 7
+#   minimatch, glob, css-what  via @vscode/vsce (packaging our own files)
